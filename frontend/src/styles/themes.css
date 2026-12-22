@@ -1,0 +1,698 @@
+/* ==========================================================================
+   KrishiSetu Multi-Theme Overrides
+   Supports: data-theme="default" | "dark" | "light"
+   ========================================================================== */
+
+/* Shared Theme Switcher UI */
+.ag-theme-anchor {
+  position: relative;
+}
+
+.ag-theme-popover {
+  right: 0;
+  width: 244px;
+}
+
+.ag-theme-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--color-text-secondary);
+  text-align: left;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.ag-theme-option:hover,
+.ag-theme-option.active {
+  background: var(--color-primary-soft);
+  color: var(--color-text);
+}
+
+.ag-theme-swatch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-strong);
+  background: rgba(0, 0, 0, 0.14);
+  flex-shrink: 0;
+}
+
+.ag-theme-swatch i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-left: -3px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.ag-theme-swatch i:first-child {
+  margin-left: 0;
+}
+
+.ag-theme-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.ag-theme-copy b {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.ag-theme-copy small {
+  font-size: 0.65rem;
+  color: var(--color-muted);
+}
+
+.ag-theme-check {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.ag-theme-mobile-row {
+  display: flex;
+  gap: 6px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.ag-theme-mobile-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+  font-size: 0.72rem;
+  font-weight: var(--weight-semibold);
+}
+
+.ag-theme-mobile-btn.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary-ink);
+}
+
+/* Login Floating Theme Switcher */
+.login-theme-switcher {
+  position: fixed;
+  top: 16px;
+  right: 18px;
+  z-index: var(--z-popover);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.login-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 0.6875rem;
+  font-weight: var(--weight-semibold);
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.login-theme-btn:hover {
+  color: var(--color-text);
+  background: var(--color-surface-muted);
+}
+
+.login-theme-btn.active {
+  background: var(--color-primary);
+  color: var(--color-primary-ink);
+}
+
+/* ==========================================================================
+   DARK MODE (Deep Obsidian Operations — clean crisp nocturnal contrast)
+   ========================================================================== */
+:root[data-theme='dark'] {
+  --color-primary: #6EE79A;
+  --color-primary-hover: #83F0AB;
+  --color-primary-active: #57D684;
+  --color-primary-ink: #071910;
+  --color-primary-soft: rgba(110, 231, 154, 0.14);
+  --color-primary-border: rgba(110, 231, 154, 0.34);
+
+  --color-secondary: #E7B056;
+  --color-secondary-hover: #F2C06C;
+  --color-secondary-soft: rgba(231, 176, 86, 0.15);
+  --color-secondary-border: rgba(231, 176, 86, 0.36);
+
+  --color-cream: #0B1410;
+  --color-cream-subtle: rgba(255, 255, 255, 0.04);
+  --color-cream-deep: rgba(255, 255, 255, 0.09);
+  --color-surface: #13211B;
+  --color-surface-solid: #13211B;
+  --color-surface-warm: #221E12;
+  --color-surface-raised: #192B23;
+  --color-surface-muted: #1A2C24;
+  --color-input-bg: #0D1813;
+
+  --color-text: #EFF5F1;
+  --color-text-secondary: #C8D6CE;
+  --color-muted: #8FA498;
+  --color-subtle: #6D8276;
+  --color-border: #23382E;
+  --color-border-strong: #314D40;
+  --color-divider: #1D3027;
+
+  --shadow-card-rest:
+    0 1px 2px rgba(0, 0, 0, 0.45),
+    0 8px 24px rgba(0, 0, 0, 0.32);
+  --shadow-card-hover:
+    0 2px 6px rgba(0, 0, 0, 0.50),
+    0 14px 32px rgba(0, 0, 0, 0.40);
+  --shadow-plus-glow:
+    0 0 18px rgba(110, 231, 154, 0.38),
+    0 4px 12px rgba(0, 0, 0, 0.42);
+}
+
+:root[data-theme='dark'] body {
+  background-color: #0B1410;
+  background-image:
+    radial-gradient(ellipse 65% 45% at 85% 0%, rgba(34, 88, 60, 0.22) 0%, transparent 65%),
+    linear-gradient(180deg, #0B1410 0%, #0E1914 100%);
+}
+
+:root[data-theme='dark'] .ag-topbar-inner {
+  background: rgba(15, 27, 22, 0.90);
+  border-color: var(--color-border);
+}
+
+:root[data-theme='dark'] .ag-popover,
+:root[data-theme='dark'] .ks-modal,
+:root[data-theme='dark'] .ag-mobile-drawer {
+  background: #13211B;
+  border-color: var(--color-border-strong);
+}
+
+:root[data-theme='dark'] .login-panel-brand {
+  background: #0E1914;
+  border-right-color: var(--color-border);
+}
+
+:root[data-theme='dark'] .login-card {
+  background: #13211B;
+  border-color: var(--color-border-strong);
+}
+
+:root[data-theme='dark'] .ag-plus-btn {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #071910;
+}
+
+:root[data-theme='dark'] .ov-kpi-card.tone-secondary {
+  background: #1F1C12;
+  border-color: #3D3520;
+}
+
+:root[data-theme='dark'] .ov-kpi-card.tone-danger {
+  background: #231514;
+  border-color: #462624;
+}
+
+:root[data-theme='dark'] .fl-rec-top-banner {
+  background: linear-gradient(125deg, #163325 0%, #242113 100%);
+}
+
+:root[data-theme='dark'] .fl-ineligible-card {
+  background: #1F1312;
+}
+
+:root[data-theme='dark'] .leaflet-tile-pane {
+  filter: invert(92%) hue-rotate(180deg) brightness(0.88) contrast(0.95) saturate(0.65);
+}
+
+:root[data-theme='dark'] .ks-splash {
+  background-color: #0B1410;
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(110, 231, 154, 0.14) 0%, transparent 48%),
+    linear-gradient(180deg, #0B1410 0%, #0E1914 100%);
+}
+
+/* ==========================================================================
+   LIGHT MODE (Warm Cream Enterprise SaaS — sunlit agricultural palette)
+   ========================================================================== */
+:root[data-theme='light'] {
+  --color-primary: #1F5D45;
+  --color-primary-hover: #194D39;
+  --color-primary-active: #143F2E;
+  --color-primary-ink: #FFFFFF;
+  --color-primary-soft: #EAF2EE;
+  --color-primary-border: #C4D7CD;
+
+  --color-secondary: #C79A52;
+  --color-secondary-hover: #B58942;
+  --color-secondary-soft: #F7F1E3;
+  --color-secondary-border: #E5D4B3;
+
+  --color-cream: #F5F3EA;
+  --color-cream-subtle: #FBF9F4;
+  --color-cream-deep: #ECE8DA;
+  --color-surface: #FFFFFF;
+  --color-surface-solid: #FFFFFF;
+  --color-surface-warm: #FBF7EE;
+  --color-surface-raised: #FFFFFF;
+  --color-surface-muted: #F0EDE3;
+  --color-input-bg: #FFFFFF;
+
+  --color-forest-950: #102B20;
+  --color-forest-900: #15382A;
+  --color-forest-850: #1B4635;
+  --color-forest-800: #225440;
+  --color-forest-text: #D7E2DC;
+  --color-forest-muted: #98ADA2;
+
+  --color-text: #1C2B24;
+  --color-text-secondary: #43524A;
+  --color-muted: #6C7B72;
+  --color-subtle: #88968E;
+  --color-border: #DFDBD0;
+  --color-border-strong: #CCC6B5;
+  --color-divider: #ECE8DC;
+
+  --color-warning: #C58A2C;
+  --color-warning-text: #8A5D14;
+  --color-warning-soft: #FBF2E1;
+  --color-warning-border: #E6CFA3;
+
+  --color-danger: #B8544A;
+  --color-danger-hover: #A1463D;
+  --color-danger-text: #8A372F;
+  --color-danger-soft: #F9ECEA;
+  --color-danger-border: #E6C3BF;
+
+  --color-success: #4C8062;
+  --color-success-text: #2F5B42;
+  --color-success-soft: #EBF3EE;
+  --color-success-border: #C3D8CB;
+
+  --glass-blur: none;
+  --glass-blur-sm: none;
+
+  --shadow-xs: 0 1px 2px rgba(28, 43, 36, 0.05);
+  --shadow-sm:
+    0 1px 2px rgba(28, 43, 36, 0.05),
+    0 3px 8px -2px rgba(28, 43, 36, 0.06);
+  --shadow-md:
+    0 2px 4px rgba(28, 43, 36, 0.06),
+    0 10px 24px -6px rgba(28, 43, 36, 0.12);
+  --shadow-lg:
+    0 4px 12px rgba(28, 43, 36, 0.08),
+    0 20px 44px -10px rgba(28, 43, 36, 0.18);
+  --shadow-card-rest:
+    0 1px 2px rgba(28, 43, 36, 0.04),
+    0 4px 12px -4px rgba(28, 43, 36, 0.06);
+  --shadow-card-hover:
+    0 2px 6px rgba(28, 43, 36, 0.07),
+    0 10px 22px -6px rgba(28, 43, 36, 0.10);
+  --shadow-btn-primary:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 2px 6px rgba(31, 93, 69, 0.22);
+  --shadow-plus-glow:
+    0 2px 8px rgba(31, 93, 69, 0.28);
+
+  --focus-ring: 0 0 0 3px rgba(31, 93, 69, 0.18);
+}
+
+:root[data-theme='light'] body {
+  background-color: #F5F3EA;
+  background-image: none;
+  color: #1C2B24;
+}
+
+:root[data-theme='light'] select option {
+  background-color: #FFFFFF;
+  color: #1C2B24;
+}
+
+/* Light Mode Typography Overrides for Hardcoded #FFFFFF elements */
+:root[data-theme='light'] .page-heading h1,
+:root[data-theme='light'] .ag-context-title,
+:root[data-theme='light'] .ks-metric-value,
+:root[data-theme='light'] .ks-table-primary,
+:root[data-theme='light'] .ks-modal-title,
+:root[data-theme='light'] .ks-empty h3,
+:root[data-theme='light'] .sensor-card strong,
+:root[data-theme='light'] .map-toolbar b,
+:root[data-theme='light'] .ag-profile-text b,
+:root[data-theme='light'] .notification-item-body b,
+:root[data-theme='light'] .profile-popover-head b,
+:root[data-theme='light'] .login-card-head h2,
+:root[data-theme='light'] .demo-account-title b,
+:root[data-theme='light'] .ag-lang-title,
+:root[data-theme='light'] .ag-lang-native,
+:root[data-theme='light'] .ks-brand-wordmark {
+  color: #1C2B24;
+}
+
+/* Light Topbar */
+:root[data-theme='light'] .ag-topbar-inner {
+  background: #FFFFFF;
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+:root[data-theme='light'] .ag-topbar-divider {
+  background-color: var(--color-border);
+}
+
+:root[data-theme='light'] .ag-nav-pill {
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme='light'] .ag-nav-pill:hover {
+  background: var(--color-cream);
+  color: var(--color-text);
+}
+
+:root[data-theme='light'] .ag-nav-pill.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+:root[data-theme='light'] .ag-glass-icon,
+:root[data-theme='light'] .ag-lang-trigger,
+:root[data-theme='light'] .ag-back-btn {
+  background: var(--color-cream-subtle);
+  border-color: var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme='light'] .ag-glass-icon:hover,
+:root[data-theme='light'] .ag-lang-trigger:hover,
+:root[data-theme='light'] .ag-back-btn:hover {
+  background: var(--color-cream-deep);
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+:root[data-theme='light'] .ag-plus-btn {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+:root[data-theme='light'] .ag-notif-dot {
+  background-color: var(--color-secondary);
+  box-shadow: none;
+}
+
+:root[data-theme='light'] .ag-profile-trigger:hover {
+  background: var(--color-cream-subtle);
+  border-color: var(--color-border);
+}
+
+:root[data-theme='light'] .ag-avatar {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary-border);
+  color: var(--color-primary);
+}
+
+/* Light Popovers, Modals, Drawer & Inputs */
+:root[data-theme='light'] .ag-popover,
+:root[data-theme='light'] .ks-modal,
+:root[data-theme='light'] .ag-mobile-drawer {
+  background: #FFFFFF;
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-lg);
+}
+
+:root[data-theme='light'] .ag-search-input-row {
+  background: var(--color-cream-subtle);
+  border-color: var(--color-border-strong);
+}
+
+:root[data-theme='light'] .ag-search-input-row input {
+  color: var(--color-text);
+}
+
+:root[data-theme='light'] .ag-popover-item:hover,
+:root[data-theme='light'] .ag-popover-item.highlighted,
+:root[data-theme='light'] .ag-popover-item.active {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+:root[data-theme='light'] .ag-logout-item:hover {
+  background: var(--color-danger-soft);
+  color: var(--color-danger-text);
+}
+
+:root[data-theme='light'] .notification-item:hover,
+:root[data-theme='light'] .ks-table tbody tr:hover {
+  background: var(--color-cream-subtle);
+}
+
+:root[data-theme='light'] .ks-input:focus,
+:root[data-theme='light'] .ks-select:focus,
+:root[data-theme='light'] .ks-search-box:focus-within {
+  background: #FFFFFF;
+}
+
+:root[data-theme='light'] .ks-btn--secondary {
+  background: #FFFFFF;
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+:root[data-theme='light'] .ks-btn--secondary:hover:not(:disabled) {
+  background: var(--color-cream-subtle);
+  border-color: var(--color-primary-border);
+  color: var(--color-primary);
+}
+
+:root[data-theme='light'] .ks-btn--ghost:hover:not(:disabled) {
+  background: var(--color-cream);
+  color: var(--color-text);
+}
+
+:root[data-theme='light'] .ks-badge--secondary,
+:root[data-theme='light'] .fl-coord-badge.dest,
+:root[data-theme='light'] .fl-score-pill.tone-secondary,
+:root[data-theme='light'] .mod-shelf-top small.tone-secondary {
+  color: #856122;
+}
+
+:root[data-theme='light'] .ks-table th,
+:root[data-theme='light'] .ks-table-toolbar,
+:root[data-theme='light'] .map-toolbar {
+  background: var(--color-cream-subtle);
+}
+
+:root[data-theme='light'] .ks-spinner {
+  border-color: var(--color-border-strong);
+  border-top-color: var(--color-primary);
+}
+
+:root[data-theme='light'] .ks-spinner--light {
+  border-color: rgba(255, 255, 255, 0.3);
+  border-top-color: #FFFFFF;
+}
+
+:root[data-theme='light'] .ks-skeleton {
+  background: linear-gradient(90deg, #ECE8DA 25%, #F5F3EA 50%, #ECE8DA 75%);
+  background-size: 200% 100%;
+}
+
+/* Light Login Page (Keep brand panel deep forest for editorial contrast!) */
+:root[data-theme='light'] .login-panel-brand {
+  background: #15382A;
+  border-right-color: #102B20;
+}
+
+:root[data-theme='light'] .login-panel-brand .ks-brand-wordmark {
+  color: #FFFFFF;
+}
+
+:root[data-theme='light'] .login-panel-brand .login-eyebrow {
+  color: #C79A52;
+}
+
+:root[data-theme='light'] .login-panel-brand .login-description {
+  color: #D7E2DC;
+}
+
+:root[data-theme='light'] .login-panel-brand .login-pillar svg {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(199, 154, 82, 0.35);
+  color: #C79A52;
+}
+
+:root[data-theme='light'] .login-panel-brand .login-pillar span {
+  color: #98ADA2;
+}
+
+:root[data-theme='light'] .login-card {
+  background: #FFFFFF;
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-md);
+}
+
+:root[data-theme='light'] .demo-accounts-panel {
+  background: var(--color-cream-subtle);
+}
+
+:root[data-theme='light'] .demo-account-row {
+  background: #FFFFFF;
+}
+
+:root[data-theme='light'] .demo-account-row.selected {
+  background: var(--color-primary-soft);
+}
+
+/* Light Overview & Module Cards */
+:root[data-theme='light'] .ov-summary-top {
+  background: #15382A;
+  border-bottom-color: #102B20;
+}
+
+:root[data-theme='light'] .ov-kpi-card.tone-secondary {
+  background: #FBF7EE;
+  border-color: var(--color-secondary-border);
+}
+
+:root[data-theme='light'] .ov-kpi-card.tone-danger {
+  background: #FDF5F4;
+  border-color: var(--color-danger-border);
+}
+
+:root[data-theme='light'] .fl-rec-top-banner {
+  background: #15382A;
+}
+
+:root[data-theme='light'] .fl-ineligible-card {
+  background: #FCF7F6;
+}
+
+:root[data-theme='light'] .fl-vehicle-photo {
+  background: var(--color-cream-deep);
+  color: var(--color-primary);
+}
+
+:root[data-theme='light'] .sh-timeline-panel {
+  background: #FFFFFF;
+}
+
+:root[data-theme='light'] .ag-lang-option {
+  background: var(--color-cream-subtle);
+}
+
+:root[data-theme='light'] .ag-lang-option.selected {
+  background: var(--color-primary-soft);
+}
+
+:root[data-theme='light'] .ag-lang-code {
+  background: var(--color-cream-deep);
+  color: var(--color-text);
+}
+
+/* Light OpenStreetMap Tiles & Controls (crisp daylight map!) */
+:root[data-theme='light'] .leaflet-container {
+  background-color: #ECE8DA !important;
+}
+
+:root[data-theme='light'] .leaflet-tile-pane {
+  filter: none;
+}
+
+:root[data-theme='light'] .leaflet-control-zoom a {
+  background: #FFFFFF !important;
+  color: #1C2B24 !important;
+  border-color: var(--color-border-strong) !important;
+}
+
+:root[data-theme='light'] .leaflet-control-scale-line {
+  background: rgba(255, 255, 255, 0.88) !important;
+  color: #1C2B24 !important;
+  border-color: #43524A !important;
+}
+
+:root[data-theme='light'] .leaflet-popup-content-wrapper,
+:root[data-theme='light'] .leaflet-popup-tip {
+  background: #FFFFFF !important;
+  color: #1C2B24 !important;
+  border-color: var(--color-border);
+}
+
+:root[data-theme='light'] .ks-map-pin-inner {
+  border-color: #FFFFFF;
+}
+
+:root[data-theme='light'] .ks-map-pin-inner::after {
+  background-color: #FFFFFF;
+}
+
+:root[data-theme='light'] .fl-route-pin span,
+:root[data-theme='light'] .sh-pin--origin,
+:root[data-theme='light'] .sh-pin--dest {
+  color: #FFFFFF;
+}
+
+:root[data-theme='light'] .ag-mobile-overlay {
+  background: rgba(16, 43, 32, 0.42);
+}
+
+:root[data-theme='light'] .ks-modal-backdrop {
+  background: rgba(16, 43, 32, 0.44);
+}
+
+:root[data-theme='light'] .ks-splash {
+  background-color: #F5F3EA;
+  background-image:
+    radial-gradient(circle at 50% 42%, rgba(31, 93, 69, 0.10) 0%, transparent 48%),
+    linear-gradient(180deg, #FAF8F2 0%, #F1EDE1 100%);
+}
+
+:root[data-theme='light'] .ks-splash-ring {
+  border-color: rgba(31, 93, 69, 0.16);
+  border-top-color: #1F5D45;
+  border-right-color: #C79A52;
+}
+
+:root[data-theme='light'] .ks-splash-ring--inner {
+  border-color: rgba(31, 93, 69, 0.14);
+  border-bottom-color: #1F5D45;
+}
+
+:root[data-theme='light'] .ks-splash-progress {
+  background: rgba(31, 93, 69, 0.14);
+}
+
+:root[data-theme='light'] .ks-splash-skip {
+  background: #FFFFFF;
+  color: #1C2B24;
+  border-color: var(--color-border-strong);
+}

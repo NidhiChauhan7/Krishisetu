@@ -1,0 +1,784 @@
+/* ==========================================================================
+   KrishiSetu Farmer, Inventory & Warehouse Module Styles
+   ========================================================================== */
+
+.mod-root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.mod-root .page-heading {
+  margin-bottom: 0;
+}
+
+.mod-head-stats {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.mod-mini-stat {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  backdrop-filter: var(--glass-blur-sm);
+  box-shadow: var(--shadow-xs);
+}
+
+.mod-mini-stat span {
+  font-size: 0.625rem;
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-muted);
+}
+
+.mod-mini-stat strong {
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Shared Summary Row */
+.mod-summary-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.mod-summary-tile {
+  display: flex;
+  flex-direction: column;
+  padding: 15px 18px;
+  background: var(--color-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card-rest);
+}
+
+.mod-summary-tile.tone-warning { border-left-color: var(--color-warning); }
+.mod-summary-tile.tone-success { border-left-color: var(--color-success); }
+
+.mod-summary-tile span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.6875rem;
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+
+.mod-summary-tile span svg {
+  color: var(--color-primary);
+}
+
+.mod-summary-tile.tone-warning span svg {
+  color: var(--color-warning);
+}
+
+.mod-summary-tile strong {
+  margin: 8px 0 2px;
+  font-size: 1.25rem;
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.mod-summary-tile small {
+  font-size: 0.72rem;
+  color: var(--color-muted);
+}
+
+/* Shared Batch Chip & Table Helpers */
+.mod-batch-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--color-primary-border);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+
+.mod-cell-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mod-cell-stack b {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.mod-cell-stack small {
+  font-size: 0.6875rem;
+  color: var(--color-muted);
+}
+
+.mod-muted {
+  color: var(--color-subtle);
+}
+
+.mod-inline-retry {
+  margin-left: 8px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-weight: var(--weight-bold);
+  text-decoration: underline;
+}
+
+.mod-table-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.mod-table-head h3 {
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.mod-table-head p {
+  margin-top: 2px;
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.mod-table-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 11px 18px;
+  border-bottom: 1px solid var(--color-divider);
+  background-color: var(--color-cream-subtle);
+}
+
+.mod-table-controls .ks-search-box {
+  width: min(320px, 100%);
+  background-color: var(--color-surface);
+}
+
+/* --------------------------------------------------------------------------
+   Farmers Module
+   -------------------------------------------------------------------------- */
+.mod-success-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-success-border);
+  border-left: 4px solid var(--color-success);
+  background-color: var(--color-success-soft);
+  color: var(--color-success-text);
+}
+
+.mod-success-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mod-success-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-success);
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.mod-success-main b {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.mod-success-main p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 3px;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.mod-success-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.mod-farmer-layout {
+  display: grid;
+  grid-template-columns: minmax(380px, 0.92fr) minmax(0, 1.38fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.mod-fieldset {
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px 16px;
+  margin: 0 0 14px;
+  background-color: var(--color-cream-subtle);
+}
+
+.mod-fieldset legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px;
+  font-size: 0.6875rem;
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-primary);
+}
+
+.mod-field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mod-span-2 {
+  grid-column: span 2;
+}
+
+.mod-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+}
+
+.mod-row-highlight {
+  background-color: var(--color-success-soft) !important;
+}
+
+.mod-trace-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.6875rem;
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+
+.mod-trace-note.tone-success { color: var(--color-success-text); }
+.mod-trace-note.tone-primary { color: var(--color-primary); }
+
+/* --------------------------------------------------------------------------
+   Inventory Module
+   -------------------------------------------------------------------------- */
+.mod-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--color-divider);
+  background-color: var(--color-cream-subtle);
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  flex-wrap: wrap;
+}
+
+.mod-filter-bar .ks-search-box {
+  width: min(320px, 100%);
+  background-color: var(--color-surface);
+}
+
+.mod-filter-selects {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mod-filter-select {
+  width: auto;
+  min-width: 140px;
+  height: 36px;
+  font-size: var(--text-xs);
+  padding: 0 10px;
+}
+
+.mod-shelf-cell {
+  min-width: 130px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mod-shelf-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.mod-shelf-top b {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.mod-shelf-top small {
+  font-size: 0.625rem;
+  font-weight: var(--weight-semibold);
+}
+
+.mod-shelf-top small.tone-warning { color: var(--color-warning-text); }
+.mod-shelf-top small.tone-secondary { color: #FFD584; }
+.mod-shelf-top small.tone-success { color: var(--color-success-text); }
+
+.mod-shelf-bar {
+  height: 5px;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-cream-deep);
+  overflow: hidden;
+}
+
+.mod-shelf-bar span {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-xs);
+}
+
+.mod-shelf-bar span.tone-warning { background-color: var(--color-warning); }
+.mod-shelf-bar span.tone-secondary { background-color: var(--color-secondary); }
+.mod-shelf-bar span.tone-success { background-color: var(--color-success); }
+.mod-shelf-bar span.tone-neutral { background-color: var(--color-muted); }
+
+/* --------------------------------------------------------------------------
+   Warehouse Facility Directory & Leaflet Map
+   -------------------------------------------------------------------------- */
+.mod-warehouse-grid {
+  display: grid;
+  grid-template-columns: minmax(340px, 0.85fr) minmax(0, 1.35fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.mod-directory-panel {
+  overflow: hidden;
+}
+
+.mod-directory-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 700px;
+  overflow-y: auto;
+}
+
+.mod-facility-card {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  width: 100%;
+  padding: 16px 18px;
+  border: 0;
+  border-left: 3px solid transparent;
+  border-bottom: 1px solid var(--color-divider);
+  background-color: transparent;
+  text-align: left;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.mod-facility-card:last-child {
+  border-bottom: 0;
+}
+
+.mod-facility-card:hover {
+  background-color: var(--color-cream-subtle);
+}
+
+.mod-facility-card.selected {
+  background-color: var(--color-primary-soft);
+  border-left-color: var(--color-primary);
+}
+
+.mod-facility-card:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.mod-facility-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mod-facility-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mod-facility-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-cream);
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.mod-facility-card.selected .mod-facility-icon {
+  background-color: var(--color-primary-soft);
+  border-color: var(--color-primary-border);
+}
+
+.mod-facility-title b {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  line-height: 1.3;
+}
+
+.mod-facility-type-row {
+  margin-top: 4px;
+}
+
+.mod-util-pct {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.mod-util-pct.tone-primary { color: var(--color-primary); }
+.mod-util-pct.tone-warning { color: var(--color-warning-text); }
+.mod-util-pct.tone-danger { color: var(--color-danger-text); }
+
+.mod-cap-viz {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mod-cap-bar {
+  height: 7px;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-cream-deep);
+  overflow: hidden;
+}
+
+.mod-cap-bar--lg {
+  height: 10px;
+}
+
+.mod-cap-bar span {
+  display: block;
+  height: 100%;
+  transition: width var(--duration-base) var(--ease-standard);
+}
+
+.mod-cap-bar span.tone-primary { background-color: var(--color-primary); }
+.mod-cap-bar span.tone-warning { background-color: var(--color-warning); }
+.mod-cap-bar span.tone-danger { background-color: var(--color-danger); }
+
+.mod-cap-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 0.72rem;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.mod-cap-numbers b {
+  color: var(--color-text);
+  font-weight: var(--weight-semibold);
+}
+
+.mod-compat-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.mod-compat-tag {
+  padding: 2px 7px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-cream-subtle);
+  color: var(--color-text-secondary);
+  font-size: 0.6875rem;
+  font-weight: var(--weight-medium);
+}
+
+.mod-facility-card.selected .mod-compat-tag {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: var(--color-primary-border);
+}
+
+.mod-facility-coords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-muted);
+}
+
+/* Map Column */
+.mod-map-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.mod-map-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.mod-map-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mod-map-body {
+  height: 410px;
+  width: 100%;
+}
+
+/* Leaflet Popup Design */
+.mod-popup {
+  min-width: 220px;
+}
+
+.mod-popup-head {
+  margin-bottom: 8px;
+}
+
+.mod-popup-head b {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.mod-popup-head span {
+  font-size: 0.6875rem;
+  color: var(--color-muted);
+}
+
+.mod-popup-bar {
+  height: 6px;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-cream-deep);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.mod-popup-bar span {
+  display: block;
+  height: 100%;
+  background-color: var(--color-primary);
+}
+
+.mod-popup-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.72rem;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.mod-popup-metrics span {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mod-popup-metrics b {
+  color: var(--color-text);
+}
+
+/* Selected Warehouse Detail Panel */
+.mod-detail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+}
+
+.mod-detail-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.mod-detail-head h3 {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+}
+
+.mod-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-cream-subtle);
+}
+
+.mod-detail-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.mod-detail-stat span {
+  font-size: 0.625rem;
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-muted);
+}
+
+.mod-detail-stat strong {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.mod-detail-stat strong.tone-success {
+  color: var(--color-success-text);
+}
+
+.mod-detail-coords {
+  font-size: 0.72rem !important;
+  word-break: break-word;
+}
+
+.mod-detail-bar-wrap {
+  margin-top: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.mod-detail-compat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mod-detail-compat-label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1200px) {
+  .mod-farmer-layout,
+  .mod-warehouse-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mod-directory-list {
+    max-height: 420px;
+  }
+
+  .mod-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .mod-summary-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .mod-summary-row,
+  .mod-field-grid,
+  .mod-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mod-span-2 {
+    grid-column: span 1;
+  }
+
+  .mod-filter-bar,
+  .mod-table-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mod-filter-selects {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mod-filter-select {
+    width: 100%;
+  }
+
+  .mod-form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .mod-map-body {
+    height: 320px;
+  }
+}

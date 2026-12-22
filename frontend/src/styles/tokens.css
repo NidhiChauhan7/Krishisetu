@@ -1,0 +1,163 @@
+/* ==========================================================================
+   KrishiSetu Glassmorphic Design Tokens
+   Dark Forest Emerald + Sunlit Olive + Frosted Glass Aesthetic
+   ========================================================================== */
+
+:root {
+  /* Core Accent Palette (Template Matched) */
+  --color-primary: #B5DF4F;
+  --color-primary-hover: #C5EC64;
+  --color-primary-active: #9EC93B;
+  --color-primary-ink: #102415;
+  --color-primary-soft: rgba(181, 223, 79, 0.16);
+  --color-primary-border: rgba(181, 223, 79, 0.36);
+
+  --color-secondary: #E4A843;
+  --color-secondary-hover: #F0B956;
+  --color-secondary-soft: rgba(228, 168, 67, 0.18);
+  --color-secondary-border: rgba(228, 168, 67, 0.38);
+
+  /* Canvas & Frosted Glass Surfaces */
+  --color-cream: #0F261A;
+  --color-cream-subtle: rgba(255, 255, 255, 0.06);
+  --color-cream-deep: rgba(255, 255, 255, 0.11);
+  --color-surface: rgba(18, 42, 27, 0.48);
+  --color-surface-solid: #143020;
+  --color-surface-warm: rgba(82, 74, 24, 0.38);
+  --color-surface-raised: rgba(24, 52, 34, 0.62);
+  --color-surface-muted: rgba(255, 255, 255, 0.08);
+  --color-input-bg: rgba(10, 26, 17, 0.46);
+
+  /* Deep Forest Backdrop Tones */
+  --color-forest-950: #091A11;
+  --color-forest-900: rgba(12, 32, 20, 0.62);
+  --color-forest-850: rgba(255, 255, 255, 0.11);
+  --color-forest-800: rgba(255, 255, 255, 0.18);
+  --color-forest-text: rgba(235, 244, 234, 0.84);
+  --color-forest-muted: rgba(210, 226, 210, 0.64);
+
+  /* Text & Hairline Borders on Glass */
+  --color-text: #F4F7F2;
+  --color-text-secondary: rgba(232, 242, 231, 0.84);
+  --color-muted: rgba(210, 226, 210, 0.66);
+  --color-subtle: rgba(196, 214, 198, 0.50);
+  --color-border: rgba(255, 255, 255, 0.16);
+  --color-border-strong: rgba(255, 255, 255, 0.26);
+  --color-divider: rgba(255, 255, 255, 0.10);
+
+  /* Semantic Status Colors (High contrast on dark glass) */
+  --color-warning: #E8AC46;
+  --color-warning-text: #FFD584;
+  --color-warning-soft: rgba(232, 172, 70, 0.18);
+  --color-warning-border: rgba(232, 172, 70, 0.40);
+
+  --color-danger: #E66353;
+  --color-danger-hover: #F07465;
+  --color-danger-text: #FFA296;
+  --color-danger-soft: rgba(230, 99, 83, 0.18);
+  --color-danger-border: rgba(230, 99, 83, 0.42);
+
+  --color-success: #45D97B;
+  --color-success-text: #86F2AE;
+  --color-success-soft: rgba(69, 217, 123, 0.16);
+  --color-success-border: rgba(69, 217, 123, 0.38);
+
+  --color-info: #56B8F5;
+  --color-info-soft: rgba(86, 184, 245, 0.16);
+  --color-info-border: rgba(86, 184, 245, 0.38);
+
+  /* Glass Blur */
+  --glass-blur: blur(22px) saturate(135%);
+  --glass-blur-sm: blur(14px) saturate(125%);
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.875rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.68rem;
+  --text-3xl: 2.1rem;
+
+  --leading-tight: 1.22;
+  --leading-snug: 1.38;
+  --leading-normal: 1.5;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Template Rounded Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  /* Frosted Glass Shadows & Glow */
+  --shadow-xs: 0 2px 8px rgba(4, 14, 8, 0.22);
+  --shadow-sm:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 8px 22px rgba(4, 14, 8, 0.26);
+  --shadow-md:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 16px 38px rgba(4, 14, 8, 0.34);
+  --shadow-lg:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 24px 56px rgba(4, 14, 8, 0.48);
+  --shadow-card-rest:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 14px 34px rgba(5, 16, 9, 0.28);
+  --shadow-card-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 18px 42px rgba(5, 16, 9, 0.36);
+  --shadow-btn-primary:
+    0 0 0 1px rgba(181, 223, 79, 0.32),
+    0 6px 20px rgba(181, 223, 79, 0.22);
+  --shadow-btn-secondary:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 4px 12px rgba(4, 14, 8, 0.20);
+  --shadow-plus-glow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    0 0 22px rgba(226, 212, 86, 0.52),
+    0 4px 16px rgba(0, 0, 0, 0.28);
+
+  /* Focus Ring */
+  --focus-ring: 0 0 0 3px rgba(181, 223, 79, 0.32);
+  --focus-ring-danger: 0 0 0 3px rgba(230, 99, 83, 0.32);
+
+  /* Layout Dimensions */
+  --header-height: 74px;
+  --sidebar-width: 252px;
+  --sidebar-collapsed-width: 72px;
+
+  /* Transitions */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+
+  /* Z-Index Scale */
+  --z-base: 1;
+  --z-sticky: 30;
+  --z-sidebar: 45;
+  --z-backdrop: 50;
+  --z-popover: 70;
+  --z-modal: 100;
+}

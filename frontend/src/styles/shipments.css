@@ -1,0 +1,489 @@
+/* ==========================================================================
+   KrishiSetu Shipments & Simulated GPS Tracking Styles
+   ========================================================================== */
+
+.sh-root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.sh-root .page-heading {
+  margin-bottom: 0;
+}
+
+.sh-header-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.sh-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* 5-Column KPI Strip */
+.sh-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.mod-summary-tile.tone-danger {
+  border-left-color: var(--color-danger);
+}
+
+.mod-summary-tile.tone-danger span svg {
+  color: var(--color-danger);
+}
+
+/* Tracking Map + Timeline Card */
+.sh-tracking-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.sh-tracking-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--color-divider);
+  background-color: var(--color-cream-subtle);
+  flex-wrap: wrap;
+}
+
+.sh-tracking-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sh-tracking-title-row b {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.sh-tracking-toolbar small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.6875rem;
+  color: var(--color-muted);
+}
+
+.sh-coord-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sh-tracking-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.75fr);
+  min-height: 390px;
+}
+
+.sh-map-wrap {
+  min-height: 360px;
+  width: 100%;
+  border-right: 1px solid var(--color-divider);
+}
+
+/* Custom Tracking Pins */
+.sh-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #FFFFFF;
+  color: #FFFFFF;
+  font-size: 0.6875rem;
+  font-weight: var(--weight-bold);
+  box-shadow: 0 3px 10px rgba(28, 43, 36, 0.36);
+}
+
+.sh-pin--origin {
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background-color: var(--color-primary);
+  color: #102415;
+}
+
+.sh-pin--origin span,
+.sh-pin--dest span {
+  transform: rotate(45deg);
+}
+
+.sh-pin--dest {
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background-color: var(--color-secondary);
+  color: #102415;
+}
+
+.sh-pin--vehicle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: var(--color-forest-900);
+  border: 2.5px solid var(--color-secondary);
+  box-shadow: 0 0 0 4px rgba(199, 154, 82, 0.25), 0 3px 10px rgba(28, 43, 36, 0.42);
+}
+
+/* Timeline Sidebar */
+.sh-timeline-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: 18px 20px;
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.sh-timeline-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sh-timeline-head h3 {
+  margin-top: 3px;
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  font-family: var(--font-mono);
+  color: var(--color-text);
+}
+
+.sh-progress-block {
+  padding: 11px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-cream-subtle);
+}
+
+.sh-progress-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+}
+
+.sh-progress-label strong {
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.sh-progress-bar {
+  height: 7px;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-cream-deep);
+  overflow: hidden;
+}
+
+.sh-progress-bar--sm {
+  height: 5px;
+  min-width: 68px;
+}
+
+.sh-progress-bar span {
+  display: block;
+  height: 100%;
+  background-color: var(--color-primary);
+  transition: width var(--duration-base) var(--ease-standard);
+}
+
+.sh-sim-coords {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--color-muted);
+}
+
+/* Lifecycle Stepper */
+.sh-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.sh-timeline-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 11px;
+  padding-bottom: 16px;
+}
+
+.sh-timeline-step:last-child {
+  padding-bottom: 0;
+}
+
+.sh-timeline-step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 26px;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--color-border);
+}
+
+.sh-timeline-step.is-done:not(:last-child)::before {
+  background-color: var(--color-success);
+}
+
+.sh-timeline-dot {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  color: var(--color-muted);
+  font-size: 0.6875rem;
+  font-weight: var(--weight-bold);
+}
+
+.sh-timeline-step.is-done .sh-timeline-dot {
+  border-color: var(--color-success);
+  background-color: var(--color-success);
+  color: #FFFFFF;
+}
+
+.sh-timeline-step.is-current .sh-timeline-dot {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.sh-timeline-step.is-delayed .sh-timeline-dot {
+  border-color: var(--color-danger);
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger-text);
+}
+
+.sh-timeline-copy b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.sh-timeline-step.is-pending .sh-timeline-copy b {
+  color: var(--color-muted);
+}
+
+.sh-timeline-copy small {
+  display: block;
+  margin-top: 1px;
+  font-size: 0.6875rem;
+  color: var(--color-muted);
+}
+
+.sh-duration-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: auto;
+}
+
+.sh-duration-item {
+  padding: 9px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--color-divider);
+  background-color: var(--color-cream-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sh-duration-item span {
+  font-size: 0.625rem;
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+
+.sh-duration-item strong {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.sh-map-disclaimer {
+  padding: 9px 16px;
+  border-top: 1px solid var(--color-divider);
+  background-color: var(--color-cream-subtle);
+  font-size: 0.6875rem;
+  color: var(--color-muted);
+}
+
+.sh-map-disclaimer span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sh-map-disclaimer svg {
+  color: var(--color-warning);
+  flex-shrink: 0;
+}
+
+/* Status Filter Chips */
+.sh-status-filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sh-filter-chip {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: 0.72rem;
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.sh-filter-chip:hover {
+  border-color: var(--color-primary-border);
+  color: var(--color-primary);
+}
+
+.sh-filter-chip.active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary-ink);
+  font-weight: var(--weight-semibold);
+}
+
+/* Table Helpers */
+.sh-row-clickable {
+  cursor: pointer;
+}
+
+.sh-row-selected {
+  cursor: pointer;
+  background-color: var(--color-primary-soft) !important;
+}
+
+.sh-route-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.sh-route-cell b {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.sh-route-cell svg {
+  color: var(--color-muted);
+}
+
+.sh-table-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.72rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.sh-omitted {
+  font-size: 0.72rem;
+  color: var(--color-subtle);
+  white-space: nowrap;
+}
+
+/* Create Shipment Modal Callout */
+.sh-modal-recommend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-primary-border);
+  background-color: var(--color-primary-soft);
+  margin-bottom: var(--space-4);
+}
+
+.sh-modal-recommend b {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--color-primary);
+}
+
+.sh-modal-recommend p {
+  margin-top: 2px;
+  font-size: 0.6875rem;
+  color: var(--color-text-secondary);
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1200px) {
+  .sh-kpi-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sh-tracking-body {
+    grid-template-columns: 1fr;
+  }
+
+  .sh-map-wrap {
+    border-right: 0;
+    border-bottom: 1px solid var(--color-divider);
+  }
+}
+
+@media (max-width: 720px) {
+  .sh-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .sh-kpi-strip {
+    grid-template-columns: 1fr;
+  }
+}
