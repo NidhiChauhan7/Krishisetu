@@ -889,9 +889,9 @@
   display: grid;
   place-items: center;
   padding: var(--space-4);
-  background-color: rgba(5, 16, 10, 0.68);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background-color: rgba(5, 16, 10, 0.44);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   animation: ks-fade-in var(--duration-fast) var(--ease-standard);
 }
 

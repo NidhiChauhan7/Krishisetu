@@ -57,7 +57,6 @@ export function LanguageSelectModal({ onConfirm }) {
                 </div>
                 <strong className="ag-lang-native">{item.nativeName}</strong>
                 <span className="ag-lang-english">{item.englishName}</span>
-                <small className="ag-lang-note">{item.regionNote}</small>
               </button>
             )
           })}

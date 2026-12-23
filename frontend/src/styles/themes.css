@@ -106,12 +106,20 @@
   color: var(--color-primary-ink);
 }
 
-/* Login Floating Theme Switcher */
-.login-theme-switcher {
+/* Login Floating Controls (Language & Theme Switchers) */
+.login-top-controls {
   position: fixed;
   top: 16px;
   right: 18px;
   z-index: var(--z-popover);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.login-theme-switcher {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -122,6 +130,15 @@
   backdrop-filter: var(--glass-blur-sm);
   -webkit-backdrop-filter: var(--glass-blur-sm);
   box-shadow: var(--shadow-sm);
+}
+
+.login-lang-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 6px;
+  padding-right: 2px;
+  color: var(--color-muted);
 }
 
 .login-theme-btn {

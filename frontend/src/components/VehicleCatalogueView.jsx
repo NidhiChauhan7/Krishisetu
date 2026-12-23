@@ -27,6 +27,24 @@ import {
 } from './ui'
 import { useLanguage } from '../i18n/LanguageContext'
 
+const vehiclePhotoModules = import.meta.glob(
+  '/src/assets/vehicles/*.{jpg,jpeg,png,webp}',
+  { eager: true, import: 'default' }
+)
+
+function getVehiclePhoto(vehicleType) {
+  const slug = String(vehicleType || '')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+  for (const [path, src] of Object.entries(vehiclePhotoModules)) {
+    const file = path.split('/').pop() || ''
+    if (file.replace(/\.[^.]+$/, '').toLowerCase() === slug) return src
+  }
+  return null
+}
+
 export function VehicleCatalogueView({ api }) {
   const { t, tStatus } = useLanguage()
   const [vehicles, setVehicles] = useState([])
@@ -291,15 +309,30 @@ export function VehicleCatalogueView({ api }) {
         <div className="fl-fleet-grid">
           {filteredVehicles.map((v) => {
             const driver = driverByVehicleId[v.id] || null
+            const photoSrc = getVehiclePhoto(v.vehicle_type)
             return (
               <Card key={v.id} className={`fl-vehicle-card ${!v.available ? 'is-unavailable' : ''}`}>
-                {/* Clean Photo Placeholder */}
-                <div className="fl-vehicle-photo" aria-label={`${v.vehicle_type} photo placeholder`}>
-                  <Truck size={34} strokeWidth={1.35} aria-hidden="true" />
-                  <span className="fl-photo-caption">
-                    <ImageIcon size={11} aria-hidden="true" />
-                    Fleet photo placeholder
-                  </span>
+                {/* Fleet Vehicle Photo (with placeholder fallback) */}
+                <div
+                  className={`fl-vehicle-photo ${photoSrc ? 'has-photo' : ''}`.trim()}
+                  aria-label={`${v.vehicle_type} photo`}
+                >
+                  {photoSrc ? (
+                    <img
+                      src={photoSrc}
+                      alt={v.vehicle_type}
+                      className="fl-vehicle-photo-img"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <>
+                      <Truck size={34} strokeWidth={1.35} aria-hidden="true" />
+                      <span className="fl-photo-caption">
+                        <ImageIcon size={11} aria-hidden="true" />
+                        Fleet photo placeholder
+                      </span>
+                    </>
+                  )}
                   <div className="fl-photo-badge">
                     <StatusBadge tone={v.available ? 'success' : 'danger'} dot>
                       {v.available ? tStatus('Available') : tStatus('Unavailable')}

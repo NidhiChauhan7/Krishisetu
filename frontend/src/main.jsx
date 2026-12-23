@@ -54,7 +54,7 @@ import './styles.css'
 
 const API = 'http://localhost:8000/api'
 const SESSION_KEY = 'krishisetu-session'
-const LANG_PICKED_KEY = 'krishisetu-language-selected'
+const LANG_PICKED_KEY = 'krishisetu-prelogin-language-selected'
 
 const forestPinIcon = new L.DivIcon({
   className: 'ks-map-pin',
@@ -588,6 +588,21 @@ function GenericPage({ name }) {
   )
 }
 
+const SECTION_SLUGS = {
+  Overview: 'overview',
+  Farmers: 'farmers',
+  Inventory: 'inventory',
+  Warehouses: 'warehouses',
+  'Vehicle Catalogue': 'vehicles',
+  'Route Intelligence': 'routes',
+  Shipments: 'shipments',
+  Retailers: 'retailers',
+  'NGO Redistribution': 'ngo',
+  Composting: 'composting',
+  'Storage Monitor': 'storage',
+  'Spoilage Risk': 'spoilage',
+}
+
 function App() {
   const [session, setSession] = useState(() =>
     JSON.parse(localStorage.getItem(SESSION_KEY) || 'null')
@@ -603,18 +618,31 @@ function App() {
   const [page, setPage] = useState('Overview')
   const [dashboardRefresh, setDashboardRefresh] = useState(0)
 
+  useEffect(() => {
+    const section = !session ? 'login' : SECTION_SLUGS[page] || 'overview'
+    document.documentElement.dataset.section = section
+  }, [session, page])
+
+  function handleLanguageConfirmed() {
+    localStorage.setItem(LANG_PICKED_KEY, 'true')
+    setLanguageConfirmed(true)
+  }
+
   if (!session) {
     return (
-      <LoginView
-        api={api}
-        onLogin={(s) => {
-          localStorage.setItem(SESSION_KEY, JSON.stringify(s))
-          localStorage.removeItem(LANG_PICKED_KEY)
-          setLanguageConfirmed(false)
-          setShowSplash(true)
-          setSession(s)
-        }}
-      />
+      <>
+        <LoginView
+          api={api}
+          onLogin={(s) => {
+            localStorage.setItem(SESSION_KEY, JSON.stringify(s))
+            setShowSplash(true)
+            setSession(s)
+          }}
+        />
+        {!languageConfirmed && (
+          <LanguageSelectModal onConfirm={handleLanguageConfirmed} />
+        )}
+      </>
     )
   }
 
@@ -625,11 +653,6 @@ function App() {
     setShowSplash(false)
     setSession(null)
     setPage('Overview')
-  }
-
-  function handleLanguageConfirmed() {
-    localStorage.setItem(LANG_PICKED_KEY, 'true')
-    setLanguageConfirmed(true)
   }
 
   function triggerDashboardRefresh() {
@@ -664,9 +687,6 @@ function App() {
       {content}
       {showSplash && (
         <BrandSplashLoader onComplete={() => setShowSplash(false)} />
-      )}
-      {!showSplash && !languageConfirmed && (
-        <LanguageSelectModal onConfirm={handleLanguageConfirmed} />
       )}
     </AppShell>
   )

@@ -12,9 +12,11 @@ import {
   Sun,
   Moon,
   Sparkles,
+  Globe,
 } from 'lucide-react'
 import { AlertBanner, BrandLogo, Button, Input, StatusBadge } from './ui'
 import { useTheme } from '../theme/ThemeContext'
+import { useLanguage } from '../i18n/LanguageContext'
 
 const LOGIN_THEME_ICONS = {
   default: Sparkles,
@@ -35,20 +37,18 @@ const heroImageSrc = Object.values(heroModules)[0] || null
 
 const DEMO_ACCOUNTS = [
   {
-    role: 'Admin',
+    roleKey: 'login.adminRole',
     badgeTone: 'primary',
-    label: 'Operations Admin',
+    labelKey: 'login.adminLabel',
     email: 'admin@agrichain.demo',
     password: 'admin123',
-    note: 'Full operations workspace',
   },
   {
-    role: 'Demo Farmer',
+    roleKey: 'login.farmerRole',
     badgeTone: 'secondary',
-    label: 'Farmer Account',
+    labelKey: 'login.farmerLabel',
     email: 'farmer@agrichain.demo',
     password: 'farmer123',
-    note: 'Seeded demo farmer profile',
   },
 ]
 
@@ -56,6 +56,7 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export function LoginView({ api, onLogin }) {
   const { theme, setTheme, themes } = useTheme()
+  const { language, setLanguage, languages, t } = useLanguage()
   const [email, setEmail] = useState('admin@agrichain.demo')
   const [password, setPassword] = useState('admin123')
   const [showPassword, setShowPassword] = useState(false)
@@ -67,12 +68,12 @@ export function LoginView({ api, onLogin }) {
     const errors = {}
     const trimmedEmail = nextEmail.trim()
     if (!trimmedEmail) {
-      errors.email = 'Email address is required.'
+      errors.email = t('login.emailRequired')
     } else if (!EMAIL_PATTERN.test(trimmedEmail)) {
-      errors.email = 'Enter a valid email address.'
+      errors.email = t('login.emailInvalid')
     }
     if (!nextPassword) {
-      errors.password = 'Password is required.'
+      errors.password = t('login.passwordRequired')
     }
     return errors
   }
@@ -102,11 +103,9 @@ export function LoginView({ api, onLogin }) {
     } catch (err) {
       const message = err?.message || ''
       if (message === 'Failed to fetch' || err instanceof TypeError) {
-        setError(
-          'Unable to reach the KrishiSetu API at localhost:8000. Start the FastAPI backend and try again.'
-        )
+        setError(t('login.apiError'))
       } else {
-        setError(message || 'Invalid email or password.')
+        setError(message || t('login.invalidCreds'))
       }
     } finally {
       setSubmitting(false)
@@ -119,22 +118,42 @@ export function LoginView({ api, onLogin }) {
 
   return (
     <div className="login-page">
-      <div className="login-theme-switcher" role="group" aria-label="Theme mode">
-        {themes.map((item) => {
-          const Icon = LOGIN_THEME_ICONS[item.code] || Sparkles
-          return (
+      <div className="login-top-controls">
+        <div className="login-theme-switcher" role="group" aria-label={t('app.language')}>
+          <span className="login-lang-icon" aria-hidden="true">
+            <Globe size={13} />
+          </span>
+          {languages.map((item) => (
             <button
               type="button"
               key={item.code}
-              className={`login-theme-btn ${theme === item.code ? 'active' : ''}`}
-              onClick={() => setTheme(item.code)}
-              aria-pressed={theme === item.code}
+              className={`login-theme-btn ${language === item.code ? 'active' : ''}`}
+              onClick={() => setLanguage(item.code)}
+              aria-pressed={language === item.code}
+              title={item.englishName}
             >
-              <Icon size={12} aria-hidden="true" />
-              <span>{item.fallbackLabel}</span>
+              <span>{item.nativeName}</span>
             </button>
-          )
-        })}
+          ))}
+        </div>
+
+        <div className="login-theme-switcher" role="group" aria-label={t('app.theme')}>
+          {themes.map((item) => {
+            const Icon = LOGIN_THEME_ICONS[item.code] || Sparkles
+            return (
+              <button
+                type="button"
+                key={item.code}
+                className={`login-theme-btn ${theme === item.code ? 'active' : ''}`}
+                onClick={() => setTheme(item.code)}
+                aria-pressed={theme === item.code}
+              >
+                <Icon size={12} aria-hidden="true" />
+                <span>{t(item.labelKey, item.fallbackLabel)}</span>
+              </button>
+            )
+          })}
+        </div>
       </div>
       <section
         className={`login-panel-brand ${heroImageSrc ? 'has-hero-image' : ''}`.trim()}
@@ -145,52 +164,47 @@ export function LoginView({ api, onLogin }) {
 
         <div className="login-brand-inner">
           <div className="login-brand-top">
-            <BrandLogo variant="login" forceDarkSurface subtitle="Supply Intelligence" showSubtitle />
+            <BrandLogo variant="login" forceDarkSurface subtitle={t('login.brandSubtitle')} showSubtitle />
             <span className="login-corridor-tag">
               <MapPin size={13} aria-hidden="true" />
-              Nashik–Pune Corridor
+              {t('login.corridor')}
             </span>
           </div>
 
           <div className="login-brand-content">
-            <span className="login-eyebrow">Enterprise Agricultural Operations</span>
-            <h1 className="login-tagline">
-              Coordinated post-harvest logistics from farm gate to market.
-            </h1>
-            <p className="login-description">
-              Manage harvest traceability, cold-storage telemetry, route-adaptive vehicle dispatch,
-              and surplus redistribution inside a single operational console.
-            </p>
+            <span className="login-eyebrow">{t('login.eyebrow')}</span>
+            <h1 className="login-tagline">{t('login.tagline')}</h1>
+            <p className="login-description">{t('login.description')}</p>
 
             <div className="login-pillars">
               <div className="login-pillar">
                 <Sprout size={16} aria-hidden="true" />
                 <div>
-                  <strong>Batch Traceability</strong>
-                  <span>Farm-level produce &amp; grade tracking</span>
+                  <strong>{t('login.pillar1Title')}</strong>
+                  <span>{t('login.pillar1Desc')}</span>
                 </div>
               </div>
               <div className="login-pillar">
                 <Warehouse size={16} aria-hidden="true" />
                 <div>
-                  <strong>Cold-Chain Storage</strong>
-                  <span>Facility capacity &amp; sensor monitoring</span>
+                  <strong>{t('login.pillar2Title')}</strong>
+                  <span>{t('login.pillar2Desc')}</span>
                 </div>
               </div>
               <div className="login-pillar">
                 <Route size={16} aria-hidden="true" />
                 <div>
-                  <strong>Route Intelligence</strong>
-                  <span>Adaptive transport scoring &amp; dispatch</span>
+                  <strong>{t('login.pillar3Title')}</strong>
+                  <span>{t('login.pillar3Desc')}</span>
                 </div>
               </div>
             </div>
           </div>
 
           <div className="login-brand-footer">
-            <span>KrishiSetu Operations Suite</span>
+            <span>{t('login.footerSuite')}</span>
             <span className="login-footer-sep" aria-hidden="true">·</span>
-            <span>Authenticated via FastAPI</span>
+            <span>{t('login.footerAuth')}</span>
           </div>
         </div>
       </section>
@@ -199,7 +213,7 @@ export function LoginView({ api, onLogin }) {
         <div className="login-mobile-brand">
           <BrandLogo variant="login" />
           <StatusBadge tone="warning" dot>
-            Demo · Synthetic Mode
+            {t('login.mobileDemoBadge')}
           </StatusBadge>
         </div>
 
@@ -207,25 +221,25 @@ export function LoginView({ api, onLogin }) {
           <div className="login-env-bar">
             <span className="login-env-pill">
               <FlaskConical size={13} aria-hidden="true" />
-              Demo Environment · Synthetic Data
+              {t('login.envPill')}
             </span>
             {activeAccount && (
               <StatusBadge tone={activeAccount.badgeTone}>
-                {activeAccount.role}
+                {t(activeAccount.roleKey)}
               </StatusBadge>
             )}
           </div>
 
           <div className="login-card-head">
-            <span className="ks-eyebrow">Workspace Sign In</span>
-            <h2>Sign in to KrishiSetu</h2>
-            <p>Authenticate with your registered operator or demo account.</p>
+            <span className="ks-eyebrow">{t('login.formEyebrow')}</span>
+            <h2>{t('login.formTitle')}</h2>
+            <p>{t('login.formSubtitle')}</p>
           </div>
 
           {error && <AlertBanner variant="error">{error}</AlertBanner>}
 
           <Input
-            label="Email address"
+            label={t('login.emailLabel')}
             name="email"
             value={email}
             onChange={(e) => {
@@ -234,7 +248,7 @@ export function LoginView({ api, onLogin }) {
               if (error) setError('')
             }}
             type="email"
-            placeholder="name@agrichain.demo"
+            placeholder={t('login.emailPlaceholder')}
             autoComplete="username"
             aria-invalid={Boolean(fieldErrors.email)}
             error={fieldErrors.email}
@@ -242,7 +256,7 @@ export function LoginView({ api, onLogin }) {
           />
 
           <div className="ks-field">
-            <span className="ks-field-label">Password</span>
+            <span className="ks-field-label">{t('login.passwordLabel')}</span>
             <div className="login-password-wrap">
               <input
                 name="password"
@@ -256,7 +270,7 @@ export function LoginView({ api, onLogin }) {
                   if (error) setError('')
                 }}
                 type={showPassword ? 'text' : 'password'}
-                placeholder="Enter your password"
+                placeholder={t('login.passwordPlaceholder')}
                 autoComplete="current-password"
                 aria-invalid={Boolean(fieldErrors.password)}
                 required
@@ -265,7 +279,7 @@ export function LoginView({ api, onLogin }) {
                 type="button"
                 className="login-password-toggle"
                 onClick={() => setShowPassword((prev) => !prev)}
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                aria-label={showPassword ? t('login.hidePassword') : t('login.showPassword')}
               >
                 {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
@@ -276,14 +290,14 @@ export function LoginView({ api, onLogin }) {
           </div>
 
           <Button variant="primary" size="lg" block type="submit" loading={submitting}>
-            {submitting ? 'Signing in…' : 'Sign in'}
+            {submitting ? t('login.signingIn') : t('login.signIn')}
             {!submitting && <ChevronRight size={16} aria-hidden="true" />}
           </Button>
 
           <div className="demo-accounts-panel">
             <div className="demo-accounts-head">
               <ShieldCheck size={14} aria-hidden="true" />
-              <span>Demo &amp; Admin Credentials</span>
+              <span>{t('login.demoHead')}</span>
             </div>
             <div className="demo-accounts-list">
               {DEMO_ACCOUNTS.map((acct) => {
@@ -296,8 +310,8 @@ export function LoginView({ api, onLogin }) {
                   >
                     <div className="demo-account-info">
                       <div className="demo-account-title">
-                        <b>{acct.label}</b>
-                        <StatusBadge tone={acct.badgeTone}>{acct.role}</StatusBadge>
+                        <b>{t(acct.labelKey)}</b>
+                        <StatusBadge tone={acct.badgeTone}>{t(acct.roleKey)}</StatusBadge>
                       </div>
                       <span className="demo-account-creds">
                         {acct.email} · {acct.password}
@@ -307,17 +321,16 @@ export function LoginView({ api, onLogin }) {
                       variant={isSelected ? 'primary' : 'secondary'}
                       size="sm"
                       onClick={() => applyDemoAccount(acct)}
-                      aria-label={`Fill ${acct.label} credentials`}
+                      aria-label={`${t(acct.labelKey)}`}
                     >
-                      {isSelected ? 'Filled' : 'Use'}
+                      {isSelected ? t('login.filled') : t('login.use')}
                     </Button>
                   </div>
                 )
               })}
             </div>
             <p className="demo-accounts-note">
-              Credentials are verified directly against the FastAPI backend (
-              <code>/api/auth/login</code>).
+              {t('login.demoNotePrefix')} (<code>/api/auth/login</code>).
             </p>
           </div>
         </form>

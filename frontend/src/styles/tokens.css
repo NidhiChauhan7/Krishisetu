@@ -67,8 +67,8 @@
   --color-info-border: rgba(86, 184, 245, 0.38);
 
   /* Glass Blur */
-  --glass-blur: blur(22px) saturate(135%);
-  --glass-blur-sm: blur(14px) saturate(125%);
+  --glass-blur: blur(12px) saturate(140%);
+  --glass-blur-sm: blur(8px) saturate(130%);
 
   /* Typography */
   --font-sans: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;

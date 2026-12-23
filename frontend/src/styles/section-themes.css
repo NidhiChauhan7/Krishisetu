@@ -1,0 +1,613 @@
+/* ==========================================================================
+   KrishiSetu Per-Section Backgrounds & Harmonized Color Palettes
+   Active in Default (glass) theme only; Dark & Light themes stay clean.
+   ========================================================================== */
+
+/* Smooth background & accent transitions when navigating between sections */
+body {
+  transition: background-color 260ms ease;
+}
+
+/* --------------------------------------------------------------------------
+   1. Login & Language Selection — Warm Golden Sunrise Over Indian Farmland
+   Palette: Backlit crop lime primary + apricot-amber sunrise secondary
+            over subtle warm-earth translucent glass for crisp legibility.
+   -------------------------------------------------------------------------- */
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='login'] {
+  --color-primary: #BCE655;
+  --color-primary-hover: #CCF070;
+  --color-primary-active: #A6D03E;
+  --color-primary-ink: #14200C;
+  --color-primary-soft: rgba(188, 230, 85, 0.18);
+  --color-primary-border: rgba(188, 230, 85, 0.42);
+
+  --color-secondary: #F7A84A;
+  --color-secondary-hover: #FABC6E;
+  --color-secondary-soft: rgba(247, 168, 74, 0.22);
+  --color-secondary-border: rgba(247, 168, 74, 0.48);
+
+  --color-surface: rgba(18, 22, 16, 0.60);
+  --color-surface-raised: rgba(24, 28, 20, 0.72);
+  --color-input-bg: rgba(12, 16, 11, 0.56);
+  --color-border: rgba(255, 214, 162, 0.22);
+  --color-border-strong: rgba(255, 214, 162, 0.34);
+  --color-text: #FCF9F4;
+  --color-text-secondary: rgba(250, 240, 226, 0.90);
+  --color-muted: rgba(236, 220, 200, 0.74);
+}
+
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='login'] body {
+  background-color: #201E16;
+  background-image:
+    linear-gradient(
+      115deg,
+      rgba(16, 20, 14, 0.40) 0%,
+      rgba(24, 18, 14, 0.16) 46%,
+      rgba(26, 18, 12, 0.30) 100%
+    ),
+    url('../assets/sections/login.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='login'] .login-panel-brand {
+  background: linear-gradient(
+    180deg,
+    rgba(16, 18, 16, 0.34) 0%,
+    rgba(22, 18, 14, 0.18) 52%,
+    rgba(14, 22, 12, 0.42) 100%
+  );
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-right-color: rgba(255, 214, 162, 0.18);
+}
+
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='login'] .login-card {
+  background: rgba(18, 22, 16, 0.62);
+  backdrop-filter: blur(10px) saturate(135%);
+  -webkit-backdrop-filter: blur(10px) saturate(135%);
+  border-color: rgba(255, 214, 162, 0.24);
+  box-shadow: 0 22px 54px rgba(10, 8, 6, 0.46);
+}
+
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='login'] .login-corridor-tag {
+  background: rgba(247, 168, 74, 0.18);
+  border-color: rgba(247, 168, 74, 0.44);
+  color: #FFF0DC;
+}
+
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='login'] .login-pillar {
+  background: rgba(14, 18, 13, 0.38);
+  border-color: rgba(255, 214, 162, 0.18);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* --------------------------------------------------------------------------
+   2. Overview (Dashboard) — Farm-to-Market Golden Sunrise Valley
+   Palette: Fresh meadow lime primary + harvest gold secondary
+            over balanced emerald-slate frosted glass for KPI & chart clarity.
+   -------------------------------------------------------------------------- */
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='overview'] {
+  --color-primary: #A8EA56;
+  --color-primary-hover: #BBF272;
+  --color-primary-active: #92D43F;
+  --color-primary-ink: #0F2312;
+  --color-primary-soft: rgba(168, 234, 86, 0.18);
+  --color-primary-border: rgba(168, 234, 86, 0.42);
+
+  --color-secondary: #F6B948;
+  --color-secondary-hover: #FAC96C;
+  --color-secondary-soft: rgba(246, 185, 72, 0.20);
+  --color-secondary-border: rgba(246, 185, 72, 0.44);
+
+  --color-surface: rgba(12, 30, 20, 0.62);
+  --color-surface-warm: rgba(68, 56, 18, 0.46);
+  --color-surface-raised: rgba(16, 38, 25, 0.74);
+  --color-input-bg: rgba(9, 22, 15, 0.56);
+  --color-border: rgba(226, 242, 212, 0.20);
+  --color-border-strong: rgba(226, 242, 212, 0.32);
+  --color-text: #F7FAF4;
+  --color-text-secondary: rgba(238, 246, 232, 0.88);
+  --color-muted: rgba(214, 228, 208, 0.74);
+}
+
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='overview'] body {
+  background-color: #162E1D;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(10, 28, 18, 0.36) 0%,
+      rgba(12, 28, 18, 0.24) 45%,
+      rgba(10, 26, 15, 0.40) 100%
+    ),
+    url('../assets/sections/overview.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* --------------------------------------------------------------------------
+   3. Farmers — Sunlit Vegetable Harvest (Tomatoes, Capsicum & Eggplant)
+   Palette: Leafy green primary + ripe tomato terracotta secondary
+            over warm earthy dark-olive glass for form & table legibility.
+   -------------------------------------------------------------------------- */
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='farmers'] {
+  --color-primary: #98E25A;
+  --color-primary-hover: #ACEB74;
+  --color-primary-active: #81CA45;
+  --color-primary-ink: #12210B;
+  --color-primary-soft: rgba(152, 226, 90, 0.18);
+  --color-primary-border: rgba(152, 226, 90, 0.42);
+
+  --color-secondary: #F26D4B;
+  --color-secondary-hover: #F78466;
+  --color-secondary-soft: rgba(242, 109, 75, 0.20);
+  --color-secondary-border: rgba(242, 109, 75, 0.44);
+
+  --color-surface: rgba(20, 28, 16, 0.66);
+  --color-surface-warm: rgba(74, 38, 22, 0.46);
+  --color-surface-raised: rgba(26, 36, 20, 0.78);
+  --color-input-bg: rgba(12, 18, 10, 0.58);
+  --color-border: rgba(248, 232, 208, 0.22);
+  --color-border-strong: rgba(248, 232, 208, 0.34);
+  --color-text: #FAF8F3;
+  --color-text-secondary: rgba(246, 240, 228, 0.90);
+  --color-muted: rgba(226, 218, 202, 0.75);
+}
+
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='farmers'] body {
+  background-color: #1F2616;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(16, 22, 12, 0.36) 0%,
+      rgba(20, 24, 14, 0.24) 48%,
+      rgba(22, 18, 12, 0.42) 100%
+    ),
+    url('../assets/sections/farmers.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* --------------------------------------------------------------------------
+   4. Inventory — Sorted Produce Crates in Sunlit Storage Bay
+   Palette: Crisp garden lime primary + bell-pepper gold secondary
+            over warm smoked-timber glass for bright-daylight table contrast.
+   -------------------------------------------------------------------------- */
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='inventory'] {
+  --color-primary: #A6E34E;
+  --color-primary-hover: #B8ED69;
+  --color-primary-active: #90CA38;
+  --color-primary-ink: #13200B;
+  --color-primary-soft: rgba(166, 227, 78, 0.18);
+  --color-primary-border: rgba(166, 227, 78, 0.42);
+
+  --color-secondary: #F7C348;
+  --color-secondary-hover: #FAD16E;
+  --color-secondary-soft: rgba(247, 195, 72, 0.20);
+  --color-secondary-border: rgba(247, 195, 72, 0.44);
+
+  --color-surface: rgba(22, 24, 18, 0.68);
+  --color-surface-warm: rgba(74, 54, 20, 0.46);
+  --color-surface-raised: rgba(28, 30, 22, 0.80);
+  --color-input-bg: rgba(14, 16, 11, 0.60);
+  --color-border: rgba(248, 236, 210, 0.22);
+  --color-border-strong: rgba(248, 236, 210, 0.34);
+  --color-text: #FAF9F5;
+  --color-text-secondary: rgba(244, 240, 228, 0.90);
+  --color-muted: rgba(224, 218, 202, 0.74);
+}
+
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='inventory'] body {
+  background-color: #242218;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(18, 18, 12, 0.36) 0%,
+      rgba(22, 20, 14, 0.26) 48%,
+      rgba(18, 16, 12, 0.44) 100%
+    ),
+    url('../assets/sections/inventory.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* --------------------------------------------------------------------------
+   5. Warehouses — Modern Agro Distribution & Cold Storage Center
+   Palette: Signage emerald-mint primary + safety yellow secondary
+            over cool deep slate-teal glass for bright-interior readability.
+   -------------------------------------------------------------------------- */
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='warehouses'] {
+  --color-primary: #45D98B;
+  --color-primary-hover: #62E49F;
+  --color-primary-active: #32BE74;
+  --color-primary-ink: #072015;
+  --color-primary-soft: rgba(69, 217, 139, 0.18);
+  --color-primary-border: rgba(69, 217, 139, 0.42);
+
+  --color-secondary: #F4C430;
+  --color-secondary-hover: #F8D158;
+  --color-secondary-soft: rgba(244, 196, 48, 0.20);
+  --color-secondary-border: rgba(244, 196, 48, 0.44);
+
+  --color-surface: rgba(14, 24, 28, 0.72);
+  --color-surface-warm: rgba(60, 52, 16, 0.48);
+  --color-surface-raised: rgba(18, 30, 35, 0.82);
+  --color-input-bg: rgba(10, 18, 22, 0.64);
+  --color-border: rgba(210, 232, 235, 0.22);
+  --color-border-strong: rgba(210, 232, 235, 0.34);
+  --color-text: #F4F9F8;
+  --color-text-secondary: rgba(226, 240, 238, 0.90);
+  --color-muted: rgba(196, 216, 216, 0.74);
+}
+
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='warehouses'] body {
+  background-color: #162226;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(12, 22, 26, 0.42) 0%,
+      rgba(14, 24, 26, 0.30) 48%,
+      rgba(10, 20, 22, 0.48) 100%
+    ),
+    url('../assets/sections/warehouses.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* --------------------------------------------------------------------------
+   7. Route Intelligence — Winding Corridor Highway at Golden Sunrise
+   Palette: Corridor lime primary + horizon amber secondary
+            over cool asphalt-slate frosted glass for route scoring clarity.
+   -------------------------------------------------------------------------- */
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='routes'] {
+  --color-primary: #A5E85E;
+  --color-primary-hover: #B8F07A;
+  --color-primary-active: #8ED048;
+  --color-primary-ink: #10210D;
+  --color-primary-soft: rgba(165, 232, 94, 0.18);
+  --color-primary-border: rgba(165, 232, 94, 0.42);
+
+  --color-secondary: #F4B24E;
+  --color-secondary-hover: #F8C470;
+  --color-secondary-soft: rgba(244, 178, 78, 0.20);
+  --color-secondary-border: rgba(244, 178, 78, 0.44);
+
+  --color-surface: rgba(16, 22, 26, 0.70);
+  --color-surface-warm: rgba(68, 48, 18, 0.48);
+  --color-surface-raised: rgba(20, 28, 32, 0.80);
+  --color-input-bg: rgba(11, 16, 20, 0.62);
+  --color-border: rgba(222, 232, 236, 0.24);
+  --color-border-strong: rgba(222, 232, 236, 0.36);
+  --color-text: #F6F9FA;
+  --color-text-secondary: rgba(232, 240, 242, 0.90);
+  --color-muted: rgba(206, 218, 222, 0.75);
+}
+
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='routes'] body {
+  background-color: #1A2226;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(16, 22, 26, 0.38) 0%,
+      rgba(18, 22, 20, 0.22) 48%,
+      rgba(14, 18, 22, 0.44) 100%
+    ),
+    url('../assets/sections/routes.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* --------------------------------------------------------------------------
+   8. Shipments — Refrigerated Dispatch Fleet on Golden-Hour Highway
+   Palette: Transit leaf-green primary + sunrise gold secondary
+            over deep steel-slate glass for tracking maps & timelines.
+   -------------------------------------------------------------------------- */
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='shipments'] {
+  --color-primary: #7AE068;
+  --color-primary-hover: #92E882;
+  --color-primary-active: #62C850;
+  --color-primary-ink: #0C200D;
+  --color-primary-soft: rgba(122, 224, 104, 0.18);
+  --color-primary-border: rgba(122, 224, 104, 0.42);
+
+  --color-secondary: #F5AF42;
+  --color-secondary-hover: #F8C268;
+  --color-secondary-soft: rgba(245, 175, 66, 0.20);
+  --color-secondary-border: rgba(245, 175, 66, 0.44);
+
+  --color-surface: rgba(15, 22, 26, 0.72);
+  --color-surface-warm: rgba(68, 48, 18, 0.48);
+  --color-surface-raised: rgba(20, 28, 33, 0.82);
+  --color-input-bg: rgba(10, 16, 20, 0.64);
+  --color-border: rgba(232, 236, 240, 0.24);
+  --color-border-strong: rgba(232, 236, 240, 0.36);
+  --color-text: #F7F9FA;
+  --color-text-secondary: rgba(234, 240, 242, 0.90);
+  --color-muted: rgba(206, 216, 220, 0.75);
+}
+
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='shipments'] body {
+  background-color: #1A2126;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(14, 20, 24, 0.38) 0%,
+      rgba(18, 22, 22, 0.24) 48%,
+      rgba(12, 16, 20, 0.44) 100%
+    ),
+    url('../assets/sections/shipments.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* --------------------------------------------------------------------------
+   9. Retailers — Vibrant Indian Farmers' Market Produce Display
+   Palette: Market basil green primary + carrot marigold orange secondary
+            over dark chalkboard-emerald glass for high-contrast tables.
+   -------------------------------------------------------------------------- */
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='retailers'] {
+  --color-primary: #75DC7B;
+  --color-primary-hover: #8EE693;
+  --color-primary-active: #5CC462;
+  --color-primary-ink: #0C2010;
+  --color-primary-soft: rgba(117, 220, 123, 0.18);
+  --color-primary-border: rgba(117, 220, 123, 0.42);
+
+  --color-secondary: #F79A3E;
+  --color-secondary-hover: #FAAF62;
+  --color-secondary-soft: rgba(247, 154, 62, 0.20);
+  --color-secondary-border: rgba(247, 154, 62, 0.44);
+
+  --color-surface: rgba(18, 26, 20, 0.72);
+  --color-surface-warm: rgba(74, 44, 18, 0.48);
+  --color-surface-raised: rgba(24, 34, 26, 0.82);
+  --color-input-bg: rgba(12, 18, 13, 0.64);
+  --color-border: rgba(246, 236, 214, 0.22);
+  --color-border-strong: rgba(246, 236, 214, 0.34);
+  --color-text: #FAF9F6;
+  --color-text-secondary: rgba(242, 240, 230, 0.90);
+  --color-muted: rgba(220, 216, 202, 0.76);
+}
+
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='retailers'] body {
+  background-color: #1C241B;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(16, 20, 14, 0.42) 0%,
+      rgba(18, 22, 16, 0.30) 48%,
+      rgba(14, 18, 14, 0.48) 100%
+    ),
+    url('../assets/sections/retailers.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* --------------------------------------------------------------------------
+   10. NGO Redistribution — Community Volunteers Sharing Fresh Produce
+   Palette: Volunteer emerald-mint primary + warm honey-gold secondary
+            over deep pine-green frosted glass for gentle high contrast.
+   -------------------------------------------------------------------------- */
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='ngo'] {
+  --color-primary: #58D99B;
+  --color-primary-hover: #74E3AD;
+  --color-primary-active: #41BF83;
+  --color-primary-ink: #082016;
+  --color-primary-soft: rgba(88, 217, 155, 0.18);
+  --color-primary-border: rgba(88, 217, 155, 0.42);
+
+  --color-secondary: #F2B961;
+  --color-secondary-hover: #F7CB82;
+  --color-secondary-soft: rgba(242, 185, 97, 0.20);
+  --color-secondary-border: rgba(242, 185, 97, 0.44);
+
+  --color-surface: rgba(14, 28, 22, 0.72);
+  --color-surface-warm: rgba(66, 52, 22, 0.48);
+  --color-surface-raised: rgba(18, 36, 28, 0.82);
+  --color-input-bg: rgba(10, 20, 15, 0.64);
+  --color-border: rgba(228, 240, 226, 0.22);
+  --color-border-strong: rgba(228, 240, 226, 0.34);
+  --color-text: #F6FAF6;
+  --color-text-secondary: rgba(232, 244, 232, 0.90);
+  --color-muted: rgba(206, 224, 208, 0.76);
+}
+
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='ngo'] body {
+  background-color: #16261E;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(12, 24, 18, 0.42) 0%,
+      rgba(16, 26, 20, 0.28) 48%,
+      rgba(12, 20, 16, 0.48) 100%
+    ),
+    url('../assets/sections/ngo.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* --------------------------------------------------------------------------
+   12. Storage Monitor — Cold-Chain Chamber & Live IoT Telemetry Display
+   Palette: Frost cyan-ice primary + active sensor emerald secondary
+            over deep arctic-navy glass matching the mounted monitor UI.
+   -------------------------------------------------------------------------- */
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='storage'] {
+  --color-primary: #4FD1F5;
+  --color-primary-hover: #70DCF8;
+  --color-primary-active: #34BCE2;
+  --color-primary-ink: #061D28;
+  --color-primary-soft: rgba(79, 209, 245, 0.18);
+  --color-primary-border: rgba(79, 209, 245, 0.44);
+
+  --color-secondary: #38E58C;
+  --color-secondary-hover: #5CECA2;
+  --color-secondary-soft: rgba(56, 229, 140, 0.18);
+  --color-secondary-border: rgba(56, 229, 140, 0.42);
+
+  --color-surface: rgba(10, 22, 32, 0.74);
+  --color-surface-warm: rgba(16, 42, 54, 0.54);
+  --color-surface-raised: rgba(14, 28, 40, 0.84);
+  --color-input-bg: rgba(8, 16, 24, 0.66);
+  --color-border: rgba(186, 228, 245, 0.24);
+  --color-border-strong: rgba(186, 228, 245, 0.36);
+  --color-text: #F2F9FC;
+  --color-text-secondary: rgba(218, 238, 248, 0.90);
+  --color-muted: rgba(180, 210, 226, 0.76);
+}
+
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='storage'] body {
+  background-color: #101E28;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(10, 22, 32, 0.46) 0%,
+      rgba(12, 26, 36, 0.32) 48%,
+      rgba(8, 18, 26, 0.50) 100%
+    ),
+    url('../assets/sections/storage.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* --------------------------------------------------------------------------
+   11. Composting — Rich Organic Humus, Burlap & Circular Sustainability
+   Palette: Sprout leaf green primary + warm burlap-ochre secondary
+            over rich dark soil-espresso frosted glass.
+   -------------------------------------------------------------------------- */
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='composting'] {
+  --color-primary: #8AD94E;
+  --color-primary-hover: #9FE468;
+  --color-primary-active: #73C139;
+  --color-primary-ink: #14220B;
+  --color-primary-soft: rgba(138, 217, 78, 0.18);
+  --color-primary-border: rgba(138, 217, 78, 0.42);
+
+  --color-secondary: #D9A86C;
+  --color-secondary-hover: #E5BC86;
+  --color-secondary-soft: rgba(217, 168, 108, 0.20);
+  --color-secondary-border: rgba(217, 168, 108, 0.44);
+
+  --color-surface: rgba(26, 20, 14, 0.72);
+  --color-surface-warm: rgba(68, 48, 26, 0.50);
+  --color-surface-raised: rgba(34, 26, 18, 0.82);
+  --color-input-bg: rgba(18, 13, 9, 0.64);
+  --color-border: rgba(232, 212, 182, 0.24);
+  --color-border-strong: rgba(232, 212, 182, 0.36);
+  --color-text: #FAF7F2;
+  --color-text-secondary: rgba(242, 232, 216, 0.90);
+  --color-muted: rgba(218, 204, 182, 0.75);
+}
+
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='composting'] body {
+  background-color: #211912;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(22, 18, 12, 0.38) 0%,
+      rgba(24, 18, 12, 0.26) 48%,
+      rgba(18, 13, 9, 0.46) 100%
+    ),
+    url('../assets/sections/composting.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* --------------------------------------------------------------------------
+   13. Spoilage Risk — Quality Lab Inspection (Fresh vs. At-Risk Produce)
+   Palette: Inspection amber primary + alert coral-red secondary
+            over clean dark charcoal-slate glass matching the grading screen.
+   -------------------------------------------------------------------------- */
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='spoilage'] {
+  --color-primary: #F5A63B;
+  --color-primary-hover: #F8B960;
+  --color-primary-active: #E09126;
+  --color-primary-ink: #241606;
+  --color-primary-soft: rgba(245, 166, 59, 0.18);
+  --color-primary-border: rgba(245, 166, 59, 0.44);
+
+  --color-secondary: #F26457;
+  --color-secondary-hover: #F67E73;
+  --color-secondary-soft: rgba(242, 100, 87, 0.20);
+  --color-secondary-border: rgba(242, 100, 87, 0.44);
+
+  --color-surface: rgba(16, 20, 26, 0.76);
+  --color-surface-warm: rgba(70, 34, 24, 0.50);
+  --color-surface-raised: rgba(22, 27, 34, 0.85);
+  --color-input-bg: rgba(11, 14, 18, 0.68);
+  --color-border: rgba(220, 228, 236, 0.24);
+  --color-border-strong: rgba(220, 228, 236, 0.36);
+  --color-text: #F7F8FA;
+  --color-text-secondary: rgba(232, 238, 242, 0.90);
+  --color-muted: rgba(202, 212, 220, 0.76);
+}
+
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='spoilage'] body {
+  background-color: #181D24;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(16, 20, 26, 0.46) 0%,
+      rgba(18, 22, 24, 0.34) 48%,
+      rgba(14, 16, 20, 0.50) 100%
+    ),
+    url('../assets/sections/spoilage.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* --------------------------------------------------------------------------
+   6. Vehicle Catalogue — Cold-Chain Fleet at Loading Bays
+   Palette: Frost sky-blue primary + active route emerald secondary
+            over cool dark steel-navy glass matching the fleet monitor.
+   -------------------------------------------------------------------------- */
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='vehicles'] {
+  --color-primary: #57B8FF;
+  --color-primary-hover: #78C8FF;
+  --color-primary-active: #3CA0EB;
+  --color-primary-ink: #071B2C;
+  --color-primary-soft: rgba(87, 184, 255, 0.18);
+  --color-primary-border: rgba(87, 184, 255, 0.44);
+
+  --color-secondary: #5CE08A;
+  --color-secondary-hover: #7AE8A0;
+  --color-secondary-soft: rgba(92, 224, 138, 0.18);
+  --color-secondary-border: rgba(92, 224, 138, 0.42);
+
+  --color-surface: rgba(12, 22, 30, 0.74);
+  --color-surface-warm: rgba(18, 44, 52, 0.50);
+  --color-surface-raised: rgba(16, 28, 38, 0.84);
+  --color-input-bg: rgba(9, 16, 22, 0.66);
+  --color-border: rgba(206, 226, 240, 0.24);
+  --color-border-strong: rgba(206, 226, 240, 0.36);
+  --color-text: #F4F8FB;
+  --color-text-secondary: rgba(224, 236, 244, 0.90);
+  --color-muted: rgba(190, 210, 224, 0.76);
+}
+
+:root:not([data-theme='dark']):not([data-theme='light'])[data-section='vehicles'] body {
+  background-color: #121D26;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(12, 20, 28, 0.44) 0%,
+      rgba(14, 22, 28, 0.30) 48%,
+      rgba(10, 16, 22, 0.48) 100%
+    ),
+    url('../assets/sections/vehicles.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
