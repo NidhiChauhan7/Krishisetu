@@ -52,7 +52,7 @@ import { LanguageProvider, useLanguage } from './i18n/LanguageContext'
 import { ThemeProvider } from './theme/ThemeContext'
 import './styles.css'
 
-const API = 'http://localhost:8000/api'
+const API = (import.meta.env.VITE_API_URL || 'http://localhost:8000/api').replace(/\/$/, '')
 const SESSION_KEY = 'krishisetu-session'
 const LANG_PICKED_KEY = 'krishisetu-prelogin-language-selected'
 

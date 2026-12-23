@@ -14,7 +14,15 @@ from .schemas import BatchCreate, LoginRequest, RegisterRequest, RouteRecommenda
 
 Base.metadata.create_all(bind=engine)
 app = FastAPI(title="AgriChain API", version="1.0")
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
+raw_origins = os.getenv("ALLOWED_ORIGINS", "*").strip()
+allowed_origins = ["*"] if raw_origins == "*" else [o.strip() for o in raw_origins.split(",") if o.strip()]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=allowed_origins,
+    allow_credentials=allowed_origins != ["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 JWT_SECRET = os.getenv("JWT_SECRET", "agrichain-hackathon-secret")
 
